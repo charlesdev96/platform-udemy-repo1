@@ -1,0 +1,12 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ${{values.appName}}
+  annotations:
+    backstage.io/source-location: url:https://github.com/charlesdev96/${{values.appName}}
+    github.com/project-slug: charlesdev96/${{values.appName}}
+    backstage.io/techdocs-ref: url:https://github.com/charlesdev96/${{values.appName}}/tree/main
+spec:
+  type: service
+  lifecycle: experimental
+  owner: development

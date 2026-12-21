@@ -1,0 +1,15 @@
+site_name: ${{values.microservice_name}}
+site_description: ${{values.microservice_name}} application, in environment ${{values.environment}}
+repo_url: https://github.com/charlesdev96/${{values.microservice_name}}
+edit_uri: edit/main/docs
+
+nav:
+  - Home: index.md
+  - Overview:
+    - Getting Started?: "index.md"
+  - Application Architecture:
+    - App architecture-overview: "application-architecture.md"
+    - App architecture deep-dive: "application-architecture-deepdive.md"
+
+plugins:
+  - techdocs-core
