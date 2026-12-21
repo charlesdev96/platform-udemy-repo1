@@ -9,6 +9,8 @@ spec:
     repoURL: https://github.com/charlesdev96/platform-udemy-repo1
     targetRevision: main
     path: infrastructure/crossplane
+    directory:
+      recurse: true
   destination:
     server: https://kubernetes.default.svc
     namespace: crossplane-system
@@ -16,3 +18,11 @@ spec:
     automated:
       prune: true
       selfHeal: true
+    syncOptions:
+      - SkipDryRunOnMissingResource=true
+    retry:
+      limit: 10
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m

@@ -3,7 +3,7 @@ kind: Composition
 metadata:
   name: localcluster
 spec: 
-  node: Pipeline
+  mode: Pipeline
   compositeTypeRef:
     apiVersion: platform.example.org/v1alpha1
     kind: XLocalCluster
