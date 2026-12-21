@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: crossplane-platform-demostration
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/charlesdev96/platform-udemy-repo1
+    targetRevision: main
+    path: infrastructure/crossplane
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: crossplane-system
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

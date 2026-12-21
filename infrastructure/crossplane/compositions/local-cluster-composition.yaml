@@ -1,0 +1,79 @@
+apiVersion: apiextensions.crossplane.io/v1
+kind: Composition
+metadata:
+  name: localcluster
+spec: 
+  node: Pipeline
+  compositeTypeRef:
+    apiVersion: platform.example.org/v1alpha1
+    kind: XLocalCluster
+  pipeline:
+    - step: create-resources
+      functionRef:
+        name: function-patch-and-transform
+      input:
+        apiVersion: patch-and-transform.crossplane.io/v1alpha1
+        kind: Resources
+        resources:
+          # Create Namespace for the application.
+          - name: namespace
+            base:
+              apiVersion: kubernetes.crossplane.io/v1alpha2
+              kind: Object
+              spec:
+                providerConfigRef:
+                  name: local-k8s
+                forProvider:
+                  manifest:
+                    apiVersion: v1
+                    kind: Namespace
+                    metadata: 
+                      name: placeholder
+            patches:
+              - type: FromCompositeFieldPath
+                fromFieldPath: "spec.appName"
+                toFieldPath: "spec.forProvider.manifest.metadata.name"
+        # Create GHCR image pull secret in the namespace.
+          - name: ghcr-secret
+            base: 
+              apiVersion: kubernetes.crossplane.io/v1alpha2
+              kind: Object
+              spec:
+                providerConfigRef:
+                  name: local-k8s
+                forProvider:
+                  manifest:
+                    apiVersion: v1
+                    kind: Secret
+                    type: kubernetes.io/dockerconfigjson
+                    metadata:
+                      name: ghcr-secret
+                      namespace: placeholder
+                    data:
+                      .dockerconfigjson: placeholder
+            patches:
+              - type: FromCompositeFieldPath
+                fromFieldPath: spec.appName
+                toFieldPath: spec.forProvider.manifest.metadata.namespace
+
+          # Patch Default ServiceAccount to use the GHCR image pull secret.
+          - name: patch-default-sa
+            base:
+              apiVersion: kubernetes.crossplane.io/v1alpha2
+              kind: Object
+              spec:
+                providerConfigRef:
+                  name: local-k8s
+                forProvider:
+                  manifest:
+                    apiVersion: v1
+                    kind: ServiceAccount
+                    metadata:
+                      name: default
+                      namespace: placeholder
+                    imagePullSecrets:
+                      - name: ghcr-secret
+            patches:
+              - type: FromCompositeFieldPath
+                fromFieldPath: spec.appName
+                toFieldPath: spec.forProvider.manifest.metadata.namespace

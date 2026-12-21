@@ -1,0 +1,10 @@
+# Local cluster: the provider talks to the same cluster it runs in,
+# using its own ServiceAccount (see providers/k8s-provider.yaml).
+apiVersion: kubernetes.m.crossplane.io/v1alpha1
+kind: ProviderConfig
+metadata:
+  # namespace: default
+  name: local-k8s
+spec:
+  credentials:
+    source: InjectedIdentity
