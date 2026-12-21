@@ -122,6 +122,10 @@ kubectl get pods -n crossplane-system
 kubectl api-resources | grep crossplane
 ```
 
+## You apply the argocd
+kubectl apply -f infrastructure/argocd/applications/application.yaml
+
+
 ## Uninstall
 
 ```bash
