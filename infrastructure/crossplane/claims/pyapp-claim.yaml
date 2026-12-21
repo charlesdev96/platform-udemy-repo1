@@ -1,5 +1,5 @@
 apiVersion: platform.example.com/v1alpha1
-kind: localCluster
+kind: LocalCluster
 metadata:
   name: pyapp-dev
 spec:
